@@ -1,23 +1,41 @@
-import React from 'react';
-import { CheckCircle, XCircle, Clock, FileText, Calendar, Tag, Eye, Edit, Trash2, ThumbsUp, ThumbsDown } from 'lucide-react';
+import React from "react";
+import {
+  CheckCircle,
+  XCircle,
+  Clock,
+  FileText,
+  Calendar,
+  Tag,
+  Eye,
+  Edit,
+  Trash2,
+  ThumbsUp,
+  ThumbsDown,
+} from "lucide-react";
 
-const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = false }) => {
+const AchievementCard = ({
+  achievement,
+  onEdit,
+  onDelete,
+  onReview,
+  isAdmin = false,
+}) => {
   const getStatusColor = (status) => {
     switch (status) {
-      case 'Approved':
-        return 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200';
-      case 'Rejected':
-        return 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border-red-200';
+      case "Approved":
+        return "bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200";
+      case "Rejected":
+        return "bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border-red-200";
       default:
-        return 'bg-gradient-to-r from-yellow-100 to-amber-100 text-yellow-800 border-yellow-200';
+        return "bg-gradient-to-r from-yellow-100 to-amber-100 text-yellow-800 border-yellow-200";
     }
   };
 
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'Approved':
+      case "Approved":
         return <CheckCircle className="h-4 w-4" />;
-      case 'Rejected':
+      case "Rejected":
         return <XCircle className="h-4 w-4" />;
       default:
         return <Clock className="h-4 w-4" />;
@@ -26,22 +44,22 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
 
   const getCategoryColor = (category) => {
     switch (category) {
-      case 'Academic':
-        return 'bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-800 border-blue-200';
-      case 'Sports':
-        return 'bg-gradient-to-r from-orange-100 to-amber-100 text-orange-800 border-orange-200';
-      case 'Extracurricular':
-        return 'bg-gradient-to-r from-purple-100 to-pink-100 text-purple-800 border-purple-200';
+      case "Academic":
+        return "bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-800 border-blue-200";
+      case "Sports":
+        return "bg-gradient-to-r from-orange-100 to-amber-100 text-orange-800 border-orange-200";
+      case "Extracurricular":
+        return "bg-gradient-to-r from-purple-100 to-pink-100 text-purple-800 border-purple-200";
       default:
-        return 'bg-gradient-to-r from-gray-100 to-slate-100 text-gray-800 border-gray-200';
+        return "bg-gradient-to-r from-gray-100 to-slate-100 text-gray-800 border-gray-200";
     }
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     });
   };
 
@@ -52,7 +70,11 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
         <h3 className="text-lg font-bold text-gray-800 group-hover:text-gray-900 transition-colors line-clamp-2">
           {achievement.title}
         </h3>
-        <div className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 border transition-all duration-300 ${getStatusColor(achievement.status)}`}>
+        <div
+          className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 border transition-all duration-300 ${getStatusColor(
+            achievement.status
+          )}`}
+        >
           {getStatusIcon(achievement.status)}
           <span>{achievement.status}</span>
         </div>
@@ -68,8 +90,12 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
               </span>
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-800">{achievement.student.name}</p>
-              <p className="text-xs text-gray-500">{achievement.student.email}</p>
+              <p className="text-sm font-medium text-gray-800">
+                {achievement.student.name}
+              </p>
+              <p className="text-xs text-gray-500">
+                {achievement.student.email}
+              </p>
             </div>
           </div>
         </div>
@@ -79,7 +105,11 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
       <div className="space-y-3 mb-4 flex-grow">
         <div className="flex items-center space-x-3">
           <Tag className="h-4 w-4 text-gray-400" />
-          <span className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${getCategoryColor(achievement.category)}`}>
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${getCategoryColor(
+              achievement.category
+            )}`}
+          >
             {achievement.category}
           </span>
         </div>
@@ -118,8 +148,12 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
           <div className="flex items-start space-x-2">
             <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
             <div>
-              <p className="text-xs font-medium text-gray-500 mb-1">Admin Review:</p>
-              <p className="text-sm text-gray-700 leading-relaxed">{achievement.reviewerComment}</p>
+              <p className="text-xs font-medium text-gray-500 mb-1">
+                Admin Review:
+              </p>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                {achievement.reviewerComment}
+              </p>
             </div>
           </div>
         </div>
@@ -130,9 +164,9 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
         <div className="text-xs text-gray-400">
           Submitted {formatDate(achievement.createdAt)}
         </div>
-        
+
         <div className="flex space-x-2">
-          {!isAdmin && achievement.status === 'Pending' && (
+          {!isAdmin && achievement.status === "Pending" && (
             <>
               <button
                 onClick={() => onEdit(achievement)}
@@ -151,17 +185,17 @@ const AchievementCard = ({ achievement, onEdit, onDelete, onReview, isAdmin = fa
             </>
           )}
 
-          {isAdmin && achievement.status === 'Pending' && (
+          {isAdmin && achievement.status === "Pending" && (
             <>
               <button
-                onClick={() => onReview(achievement._id, 'approve')}
+                onClick={() => onReview(achievement._id, "approve")}
                 className="inline-flex items-center space-x-1 px-3 py-1.5 bg-gradient-to-r from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 text-green-700 rounded-lg text-xs font-medium transition-all duration-300 border border-green-200 hover:border-green-300 group/approve"
               >
                 <ThumbsUp className="h-3 w-3 group-hover/approve:scale-110 transition-transform" />
                 <span>Approve</span>
               </button>
               <button
-                onClick={() => onReview(achievement._id, 'reject')}
+                onClick={() => onReview(achievement._id, "reject")}
                 className="inline-flex items-center space-x-1 px-3 py-1.5 bg-gradient-to-r from-red-100 to-rose-100 hover:from-red-200 hover:to-rose-200 text-red-700 rounded-lg text-xs font-medium transition-all duration-300 border border-red-200 hover:border-red-300 group/reject"
               >
                 <ThumbsDown className="h-3 w-3 group-hover/reject:scale-110 transition-transform" />

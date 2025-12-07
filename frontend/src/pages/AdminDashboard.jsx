@@ -1,22 +1,37 @@
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { achievementService } from '../services/achievementService';
-import AchievementCard from '../components/AchievementCard';
-import ReviewModal from '../components/ReviewModal';
-import LoadingSpinner from '../components/LoadingSpinner';
-import toast from 'react-hot-toast';
-import { Filter, Search, Users, CheckCircle, XCircle, Clock, TrendingUp, Award, BarChart3, Calendar } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
+import { achievementService } from "../services/achievementService";
+import AchievementCard from "../components/AchievementCard";
+import ReviewModal from "../components/ReviewModal";
+import LoadingSpinner from "../components/LoadingSpinner";
+import toast from "react-hot-toast";
+import {
+  Filter,
+  Search,
+  Users,
+  CheckCircle,
+  XCircle,
+  Clock,
+  TrendingUp,
+  Award,
+  BarChart3,
+  Calendar,
+} from "lucide-react";
 
 const AdminDashboard = () => {
   const { user } = useAuth();
   const [achievements, setAchievements] = useState([]);
   const [filteredAchievements, setFilteredAchievements] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [reviewModal, setReviewModal] = useState({ show: false, achievement: null, action: null });
+  const [reviewModal, setReviewModal] = useState({
+    show: false,
+    achievement: null,
+    action: null,
+  });
   const [filters, setFilters] = useState({
-    status: '',
-    category: '',
-    search: ''
+    status: "",
+    category: "",
+    search: "",
   });
 
   const loadAchievements = async () => {
@@ -25,8 +40,8 @@ const AdminDashboard = () => {
       setAchievements(data);
       setFilteredAchievements(data);
     } catch (error) {
-      toast.error('Failed to load achievements');
-      console.error('Error loading achievements:', error);
+      toast.error("Failed to load achievements");
+      console.error("Error loading achievements:", error);
     } finally {
       setLoading(false);
     }
@@ -40,19 +55,32 @@ const AdminDashboard = () => {
     let filtered = achievements;
 
     if (filters.status) {
-      filtered = filtered.filter(achievement => achievement.status === filters.status);
+      filtered = filtered.filter(
+        (achievement) => achievement.status === filters.status
+      );
     }
 
     if (filters.category) {
-      filtered = filtered.filter(achievement => achievement.category === filters.category);
+      filtered = filtered.filter(
+        (achievement) => achievement.category === filters.category
+      );
     }
 
     if (filters.search) {
-      filtered = filtered.filter(achievement => 
-        achievement.title.toLowerCase().includes(filters.search.toLowerCase()) ||
-        achievement.description.toLowerCase().includes(filters.search.toLowerCase()) ||
-        achievement.student?.name.toLowerCase().includes(filters.search.toLowerCase()) ||
-        achievement.student?.email.toLowerCase().includes(filters.search.toLowerCase())
+      filtered = filtered.filter(
+        (achievement) =>
+          achievement.title
+            .toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          achievement.description
+            .toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          achievement.student?.name
+            .toLowerCase()
+            .includes(filters.search.toLowerCase()) ||
+          achievement.student?.email
+            .toLowerCase()
+            .includes(filters.search.toLowerCase())
       );
     }
 
@@ -60,14 +88,14 @@ const AdminDashboard = () => {
   }, [achievements, filters]);
 
   const handleFilterChange = (key, value) => {
-    setFilters(prev => ({
+    setFilters((prev) => ({
       ...prev,
-      [key]: value
+      [key]: value,
     }));
   };
 
   const handleReview = (id, action) => {
-    const achievement = achievements.find(a => a._id === id);
+    const achievement = achievements.find((a) => a._id === id);
     if (achievement) {
       setReviewModal({ show: true, achievement, action });
     }
@@ -80,13 +108,13 @@ const AdminDashboard = () => {
         reviewModal.action,
         comment
       );
-      
+
       toast.success(`Achievement ${reviewModal.action}d successfully!`);
       setReviewModal({ show: false, achievement: null, action: null });
       loadAchievements();
     } catch (error) {
       toast.error(`Failed to ${reviewModal.action} achievement`);
-      console.error('Error reviewing achievement:', error);
+      console.error("Error reviewing achievement:", error);
     }
   };
 
@@ -105,14 +133,16 @@ const AdminDashboard = () => {
   };
 
   const getUniqueStudents = () => {
-    const studentIds = [...new Set(achievements.map(a => a.student?._id))].filter(Boolean);
+    const studentIds = [
+      ...new Set(achievements.map((a) => a.student?._id)),
+    ].filter(Boolean);
     return studentIds.length;
   };
 
   const getRecentSubmissions = () => {
     const today = new Date();
     const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
-    return achievements.filter(a => new Date(a.createdAt) >= weekAgo).length;
+    return achievements.filter((a) => new Date(a.createdAt) >= weekAgo).length;
   };
 
   const statusCounts = getStatusCounts();
@@ -134,7 +164,9 @@ const AdminDashboard = () => {
       <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl p-8 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2">Welcome back, {user?.name}! 👋</h1>
+            <h1 className="text-4xl font-bold mb-2">
+              Welcome back, {user?.name}! 👋
+            </h1>
             <p className="text-indigo-100 text-lg">
               Manage and review student achievement submissions
             </p>
@@ -152,8 +184,12 @@ const AdminDashboard = () => {
         <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Active Students</h3>
-              <p className="text-3xl font-bold text-gray-900 mt-2">{uniqueStudents}</p>
+              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
+                Active Students
+              </h3>
+              <p className="text-3xl font-bold text-gray-900 mt-2">
+                {uniqueStudents}
+              </p>
               <p className="text-sm text-green-600 mt-1">📈 Participating</p>
             </div>
             <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center">
@@ -161,12 +197,16 @@ const AdminDashboard = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Pending Review</h3>
-              <p className="text-3xl font-bold text-yellow-600 mt-2">{statusCounts.Pending || 0}</p>
+              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
+                Pending Review
+              </h3>
+              <p className="text-3xl font-bold text-yellow-600 mt-2">
+                {statusCounts.Pending || 0}
+              </p>
               <p className="text-sm text-yellow-600 mt-1">⏳ Awaiting action</p>
             </div>
             <div className="w-14 h-14 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl flex items-center justify-center">
@@ -174,12 +214,16 @@ const AdminDashboard = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Approved</h3>
-              <p className="text-3xl font-bold text-green-600 mt-2">{statusCounts.Approved || 0}</p>
+              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
+                Approved
+              </h3>
+              <p className="text-3xl font-bold text-green-600 mt-2">
+                {statusCounts.Approved || 0}
+              </p>
               <p className="text-sm text-green-600 mt-1">✅ Verified</p>
             </div>
             <div className="w-14 h-14 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center">
@@ -187,12 +231,16 @@ const AdminDashboard = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">This Week</h3>
-              <p className="text-3xl font-bold text-purple-600 mt-2">{recentSubmissions}</p>
+              <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
+                This Week
+              </h3>
+              <p className="text-3xl font-bold text-purple-600 mt-2">
+                {recentSubmissions}
+              </p>
               <p className="text-sm text-purple-600 mt-1">📅 New submissions</p>
             </div>
             <div className="w-14 h-14 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center">
@@ -202,8 +250,6 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-
-
       {/* Filters */}
       <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
         <div className="flex flex-wrap items-center gap-4">
@@ -211,24 +257,26 @@ const AdminDashboard = () => {
             <div className="w-10 h-10 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl flex items-center justify-center">
               <Filter className="h-5 w-5 text-indigo-600" />
             </div>
-            <span className="text-lg font-semibold text-gray-900">Filter Achievements</span>
+            <span className="text-lg font-semibold text-gray-900">
+              Filter Achievements
+            </span>
           </div>
-          
+
           <div className="flex flex-wrap gap-4 flex-1">
             <select
               value={filters.status}
-              onChange={(e) => handleFilterChange('status', e.target.value)}
+              onChange={(e) => handleFilterChange("status", e.target.value)}
               className="px-4 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white/80 backdrop-blur-sm min-w-[140px]"
             >
               <option value="">All Status</option>
-              <option value="pending">🟡 Pending</option>
-              <option value="approved">🟢 Approved</option>
-              <option value="rejected">🔴 Rejected</option>
+              <option value="Pending">🟡 Pending</option>
+              <option value="Approved">🟢 Approved</option>
+              <option value="Rejected">🔴 Rejected</option>
             </select>
 
             <select
               value={filters.category}
-              onChange={(e) => handleFilterChange('category', e.target.value)}
+              onChange={(e) => handleFilterChange("category", e.target.value)}
               className="px-4 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white/80 backdrop-blur-sm min-w-[160px]"
             >
               <option value="">All Categories</option>
@@ -243,7 +291,7 @@ const AdminDashboard = () => {
                   type="text"
                   placeholder="Search achievements, students, or descriptions..."
                   value={filters.search}
-                  onChange={(e) => handleFilterChange('search', e.target.value)}
+                  onChange={(e) => handleFilterChange("search", e.target.value)}
                   className="w-full pl-12 pr-4 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white/80 backdrop-blur-sm"
                 />
                 <Search className="absolute left-4 top-2.5 h-5 w-5 text-gray-400" />
@@ -259,7 +307,9 @@ const AdminDashboard = () => {
           achievement={reviewModal.achievement}
           action={reviewModal.action}
           onSubmit={handleReviewSubmit}
-          onCancel={() => setReviewModal({ show: false, achievement: null, action: null })}
+          onCancel={() =>
+            setReviewModal({ show: false, achievement: null, action: null })
+          }
         />
       )}
 
@@ -270,13 +320,13 @@ const AdminDashboard = () => {
             <Search className="h-12 w-12 text-gray-400" />
           </div>
           <h3 className="text-xl font-semibold text-gray-900 mb-2">
-            {achievements.length === 0 
-              ? "No achievements submitted yet" 
+            {achievements.length === 0
+              ? "No achievements submitted yet"
               : "No achievements match your filters"}
           </h3>
           <p className="text-gray-500 max-w-md mx-auto">
-            {achievements.length === 0 
-              ? "Students haven't submitted any achievements yet. They'll appear here once submitted." 
+            {achievements.length === 0
+              ? "Students haven't submitted any achievements yet. They'll appear here once submitted."
               : "Try adjusting your filters or search terms to find what you're looking for."}
           </p>
         </div>
